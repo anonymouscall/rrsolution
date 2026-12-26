@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "description": "Directus RBAC roles and permissions separating Shop Owner (Client Admin) from App Customer / Public",
+  "roles": [
+    {
+      "name": "Shop Owner (Client Admin)",
+      "icon": "storefront",
+      "description": "Restricted non-technical store operator role. Can manage catalog, process orders/repair bookings, and edit app_settings. Zero access to users or Directus system configuration.",
+      "admin_access": false,
+      "app_access": true,
+      "restricted_collections": [
+        "users",
+        "directus_settings",
+        "directus_flows",
+        "directus_operations",
+        "directus_roles",
+        "directus_policies",
+        "directus_permissions",
+        "directus_collections",
+        "directus_fields",
+        "directus_relations",
+        "directus_webhooks",
+        "directus_users"
+      ],
+      "permissions": [
+        {
+          "collection": "products",
+          "action": "create",
+          "fields": ["*"],
+          "permissions": {}
+        },
+        {
+          "collection": "products",
+          "action": "read",
+          "fields": ["*"],
+          "permissions": {}
+        },
+        {
+          "collection": "products",
+          "action": "update",
+          "fields": ["*"],
+          "permissions": {}
+        },
+        {
+          "collection": "products",
+          "action": "delete",
+          "fields": ["*"],
+          "permissions": {}
+        },
+        {
+          "collection": "orders",
+          "action": "read",
+          "fields": [
+            "id",
+            "order_code",
+            "customer_name",
+            "phone",
+            "address",
+            "pincode",
+            "items",
+            "total_amount",
+            "advance_paid",
+            "cod_balance",
+            "payment_proof_url",
+            "utr_number",
+            "status",
+            "serial_number_imei",
+            "invoice_pdf_url",
+            "call_link",
+            "whatsapp_link",
+            "created_at",
+            "updated_at"
+          ],
+          "permissions": {}
+        },
+        {
+          "collection": "orders",
+          "action": "update",
+          "fields": [
+            "status",
+            "serial_number_imei",
+            "invoice_pdf_url"
+          ],
+          "permissions": {}
+        },
+        {
+          "collection": "service_bookings",
+          "action": "read",
+          "fields": [
+            "id",
+            "booking_code",
+            "customer_name",
+            "phone",
+            "address",
+            "pincode",
+            "device_type",
+            "issue_description",
+            "photo_url",
+            "preferred_slot",
+            "visiting_charge",
+            "status",
+            "call_link",
+            "whatsapp_link",
+            "created_at",
+            "updated_at"
+          ],
+          "permissions": {}
+        },
+        {
+          "collection": "service_bookings",
+          "action": "update",
+          "fields": [
+            "status",
+            "preferred_slot",
+            "visiting_charge"
+          ],
+          "permissions": {}
+        },
+        {
+          "collection": "app_settings",
+          "action": "read",
+          "fields": ["*"],
+          "permissions": {}
+        },
+        {
+          "collection": "app_settings",
+          "action": "update",
+          "fields": [
+            "min_supported_version",
+            "serviceable_pincodes",
+            "shop_open_time",
+            "shop_close_time",
+            "store_banner_text",
+            "upi_qr_image_url"
+          ],
+          "permissions": {}
+        },
+        {
+          "collection": "directus_files",
+          "action": "create",
+          "fields": ["*"],
+          "permissions": {}
+        },
+        {
+          "collection": "directus_files",
+          "action": "read",
+          "fields": ["*"],
+          "permissions": {}
+        }
+      ]
+    },
+    {
+      "name": "App Customer / Public",
+      "icon": "smartphone",
+      "description": "API role used by the Flutter mobile app. Allows public read of active catalog & app_settings, and scoped customer read/write for own profile, orders, bookings, and uploaded proof/fault files.",
+      "admin_access": false,
+      "app_access": false,
+      "permissions": [
+        {
+          "collection": "products",
+          "action": "read",
+          "fields": ["*"],
+          "permissions": {
+            "is_active": { "_eq": true }
+          }
+        },
+        {
+          "collection": "app_settings",
+          "action": "read",
+          "fields": ["*"],
+          "permissions": {
+            "id": { "_eq": 1 }
+          }
+        },
+        {
+          "collection": "orders",
+          "action": "create",
+          "fields": [
+            "order_code",
+            "user_id",
+            "customer_name",
+            "phone",
+            "address",
+            "pincode",
+            "items",
+            "total_amount",
+            "advance_paid",
+            "cod_balance",
+            "payment_proof_url",
+            "utr_number",
+            "status"
+          ],
+          "presets": {
+            "status": "pending_call"
+          },
+          "permissions": {}
+        },
+        {
+          "collection": "orders",
+          "action": "read",
+          "fields": ["*"],
+          "permissions": {
+            "user_id": { "_eq": "$CURRENT_USER" }
+          }
+        },
+        {
+          "collection": "service_bookings",
+          "action": "create",
+          "fields": [
+            "booking_code",
+            "user_id",
+            "customer_name",
+            "phone",
+            "address",
+            "pincode",
+            "device_type",
+            "issue_description",
+            "photo_url",
+            "preferred_slot",
+            "visiting_charge",
+            "status"
+          ],
+          "presets": {
+            "status": "pending_call"
+          },
+          "permissions": {}
+        },
+        {
+          "collection": "service_bookings",
+          "action": "read",
+          "fields": ["*"],
+          "permissions": {
+            "user_id": { "_eq": "$CURRENT_USER" }
+          }
+        },
+        {
+          "collection": "users",
+          "action": "create",
+          "fields": ["phone", "name", "saved_addresses", "fcm_token"],
+          "presets": {
+            "is_blocked": false
+          },
+          "permissions": {}
+        },
+        {
+          "collection": "users",
+          "action": "read",
+          "fields": ["id", "phone", "name", "saved_addresses", "is_blocked", "created_at"],
+          "permissions": {
+            "id": { "_eq": "$CURRENT_USER" }
+          }
+        },
+        {
+          "collection": "users",
+          "action": "update",
+          "fields": ["name", "saved_addresses", "fcm_token"],
+          "permissions": {
+            "id": { "_eq": "$CURRENT_USER" }
+          }
+        },
+        {
+          "collection": "users",
+          "action": "delete",
+          "fields": ["*"],
+          "permissions": {
+            "id": { "_eq": "$CURRENT_USER" }
+          }
+        },
+        {
+          "collection": "directus_files",
+          "action": "create",
+          "fields": ["*"],
+          "permissions": {}
+        },
+        {
+          "collection": "directus_files",
+          "action": "read",
+          "fields": ["id", "filename_download", "type", "filesize"],
+          "permissions": {
+            "_or": [
+              { "uploaded_by": { "_eq": "$CURRENT_USER" } },
+              { "folder": { "name": { "_eq": "public_catalog" } } }
+            ]
+          },
+          "note": "Customers can read only files they uploaded or public catalog/UPI QR assets in the public_catalog folder."
+        }
+      ]
+    }
+  ]
+}

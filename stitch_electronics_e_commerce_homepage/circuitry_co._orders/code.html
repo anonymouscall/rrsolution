@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders &amp; Account — Circuitry &amp; Co.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1F2937',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#B91C1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FEE2E2',
+        'light-on-primary-container': '#7F1D1D',
+        'light-secondary': '#1F2937',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F4F6',
+        'light-on-secondary-container': '#111827',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#134E4A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAFAFA',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F5',
+        'light-surface-container': '#EFEFEF',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#F4F4F5',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAFAFA',
+        'light-inverse-primary': '#FCA5A5',
+        'dark-primary': '#FCA5A5',
+        'dark-on-primary': '#7F1D1D',
+        'dark-primary-container': '#991B1B',
+        'dark-on-primary-container': '#FEE2E2',
+        'dark-secondary': '#D1D5DB',
+        'dark-on-secondary': '#111827',
+        'dark-secondary-container': '#374151',
+        'dark-on-secondary-container': '#F9FAFB',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#134E4A',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111827',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#111827',
+        'dark-surface-dim': '#0B0F19',
+        'dark-surface-bright': '#1F2937',
+        'dark-surface-container-lowest': '#0B0F19',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F2937',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#3F3F46',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#3F3F46',
+        'dark-inverse-surface': '#FAFAFA',
+        'dark-inverse-on-surface': '#18181B',
+        'dark-inverse-primary': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-expand': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Header with Top-Right Settings Icon -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home/Home.html" aria-label="Back to Explore" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Orders</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tracking &amp; Account</span>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="settings-btn" aria-label="Account settings" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded transition-colors duration-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-xl px-page-margin py-gutter-lg">
+
+      <!-- Two Sub-Tabs: Product Orders & Repair Bookings -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded" role="tablist" aria-label="Order categories">
+        <button type="button" role="tab" aria-selected="true" data-subtab="products" class="orders-subtab py-gutter-sm px-gutter-md bg-light-secondary text-light-on-secondary rounded-sm font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Product Orders</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-subtab="repairs" class="orders-subtab py-gutter-sm px-gutter-md bg-transparent text-light-on-surface-variant rounded-sm font-label text-label-sm transition-colors duration-state-change hover:text-light-on-surface">
+          <span data-design-text-token="label-sm">Repair Bookings</span>
+        </button>
+      </div>
+
+      <!-- Active Order Status Card -->
+      <section id="panel-products" aria-label="Active Order Status" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Active Order</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#CC-84920</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg bg-light-secondary text-light-on-secondary rounded-md border border-light-secondary">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-sm">IN TRANSIT</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container tabular-nums">ETA Mon, Dec 28</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-16 h-16 shrink-0 bg-light-surface-container-low rounded-sm border border-light-outline overflow-hidden">
+              <img src="images/image_1.png" alt="27-inch 4K IPS USB-C Monitor" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary text-balance">27&#34; 4K IPS USB-C Monitor</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary-container tabular-nums">Qty 1 · $279.00 · Regional Hub</p>
+            </div>
+          </div>
+
+          <!-- 4-Step Progress Track -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <div class="h-1.5 rounded-full bg-light-primary"></div>
+              <div class="h-1.5 rounded-full bg-light-primary"></div>
+              <div class="h-1.5 rounded-full bg-light-primary"></div>
+              <div class="h-1.5 rounded-full bg-light-outline"></div>
+            </div>
+            <div class="grid grid-cols-4 gap-gutter-xs text-light-secondary-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Ordered</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Packed</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary">In Transit</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-right">Delivered</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline">
+            <button type="button" class="track-btn flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+              <span data-design-text-token="label-lg">Track Package</span>
+            </button>
+            <button type="button" data-doc="Invoice #CC-84920" class="doc-download-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface rounded font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-sm">Invoice</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Past Orders & 1-Tap Invoice / Warranty -->
+      <section aria-label="Past Orders" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Past Orders &amp; Repairs</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">2 RECORDS</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Past Order 1: Repair Bench -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-12 h-12 shrink-0 bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden">
+                  <img src="images/image_2.png" alt="Chip-Level Motherboard Repair" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface text-balance">Chip-Level Motherboard / BGA Rework</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">#CC-81204 · Completed Dec 12 · $89.00</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-sm">90-Day Warranty</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" data-doc="Warranty #CC-81204" class="doc-download-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant rounded font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-high">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm">1-Tap Warranty</span>
+              </button>
+              <a href="#support-card" data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+                <span>Support</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Past Order 2: Accessories -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-12 h-12 shrink-0 bg-light-surface-container-low rounded-sm border border-light-outline-variant overflow-hidden">
+                  <img src="images/image_3.png" alt="240W Braided USB-C Cable and Desk Mat" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-gutter-xs min-w-0">
+                  <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface text-balance">240W Cable + XL Desk Mat</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance tabular-nums">#CC-79511 · Delivered Nov 24 · $23.99</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-sm">Delivered</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button type="button" data-doc="Invoice #CC-79511" class="doc-download-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant rounded font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-high">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm">1-Tap Invoice</span>
+              </button>
+              <a href="#support-card" data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+                <span>Support</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Saved Addresses -->
+      <section aria-label="Saved Addresses" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Saved Addresses</h2>
+          <button type="button" id="add-addr-btn" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">+ Add New</button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-headline-md text-light-on-surface shrink-0" aria-hidden="true">home</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Home</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-secondary text-light-on-secondary px-gutter-sm py-gutter-xs rounded-sm">Default</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">742 Evergreen Terrace, Apt 4B, Austin, TX 78701</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-start justify-between gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded">
+            <div class="flex items-start gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant shrink-0" aria-hidden="true">precision_manufacturing</span>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Workshop</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1180 Industrial Blvd, Suite 200, Austin, TX 78745</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support Link Card -->
+      <section id="support-card" aria-label="Customer &amp; Repair Support" class="flex items-center justify-between gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 shrink-0 bg-light-primary-container text-light-on-primary-container rounded-sm flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">support_agent</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Need Order or Repair Help?</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Live bench &amp; order support · 9am–8pm</p>
+          </div>
+        </div>
+        <button type="button" id="support-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="shrink-0 px-gutter-md py-gutter-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant rounded font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-sm">Chat Now</span>
+        </button>
+      </section>
+
+      <!-- Repair Bookings Panel (toggled by sub-tab) -->
+      <section id="panel-repairs" hidden aria-label="Repair Bookings" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Upcoming Visit</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">#RP-30412</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg bg-light-secondary text-light-on-secondary rounded-md border border-light-secondary">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-sm">TECHNICIAN ASSIGNED</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container tabular-nums">Today · 2–4 PM</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary">Split / Window AC — Cooling Check</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary-container tabular-nums">Visiting Fee: $19.00 (Waived on repair) · Tech: Marcus V.</p>
+          </div>
+          <a href="../order-detail/OrderDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg">
+            <span data-design-text-token="label-lg">View Booking &amp; WhatsApp Support</span>
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <!-- Settings & Account Modal (triggered by top-right Settings icon) -->
+    <div id="settings-modal" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/80 flex items-end justify-center">
+      <section role="dialog" aria-modal="true" aria-label="Account Settings" class="w-full max-w-md bg-light-surface-container-lowest rounded-t-lg border-t border-light-outline-variant flex flex-col">
+        <header class="px-page-margin py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Account &amp; Settings</h2>
+          <button type="button" id="close-settings-btn" aria-label="Close settings" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">POLICIES &amp; LEGAL</span>
+            <a href="../sheet-legal-policy/LegalPolicySheet.html" class="flex items-center justify-between p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded hover:bg-light-surface-container-high">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Returns, Warranty, Privacy &amp; Terms</span>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ACCOUNT DATA</span>
+            <button type="button" id="delete-account-btn" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm bg-light-primary-container text-light-on-primary-container border border-light-primary rounded font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_forever</span>
+              <span data-design-text-token="label-lg">Delete Account</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4-Tab Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Explore</span>
+      </a>
+      <a href="../services/Services.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home_repair_service</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Services</span>
+      </a>
+      <a href="../cart/Cart.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_cart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Cart</span>
+      </a>
+      <a href="#top" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Orders</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      // Sub-tab switching: Product Orders vs Repair Bookings
+      var subtabs = document.querySelectorAll('.orders-subtab');
+      var panelProducts = document.getElementById('panel-products');
+      var panelRepairs = document.getElementById('panel-repairs');
+      subtabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-subtab');
+          subtabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+            t.classList.add('bg-transparent', 'text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('bg-transparent', 'text-light-on-surface-variant');
+          tab.classList.add('bg-light-secondary', 'text-light-on-secondary');
+          if (target === 'repairs') {
+            if (panelProducts) panelProducts.setAttribute('hidden', '');
+            if (panelRepairs) panelRepairs.removeAttribute('hidden');
+          } else {
+            if (panelRepairs) panelRepairs.setAttribute('hidden', '');
+            if (panelProducts) panelProducts.removeAttribute('hidden');
+          }
+        });
+      });
+
+      // Settings modal toggle
+      var settingsBtn = document.getElementById('settings-btn');
+      var settingsModal = document.getElementById('settings-modal');
+      var closeSettingsBtn = document.getElementById('close-settings-btn');
+      if (settingsBtn && settingsModal) {
+        settingsBtn.addEventListener('click', function () { settingsModal.removeAttribute('hidden'); });
+      }
+      if (closeSettingsBtn && settingsModal) {
+        closeSettingsBtn.addEventListener('click', function () { settingsModal.setAttribute('hidden', ''); });
+      }
+
+      var deleteBtn = document.getElementById('delete-account-btn');
+      if (deleteBtn) {
+        deleteBtn.addEventListener('click', function () {
+          var lbl = deleteBtn.querySelector('span[data-design-text-token]');
+          if (lbl) lbl.textContent = 'Confirm Deletion?';
+        });
+      }
+
+      document.querySelectorAll('.doc-download-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var label = btn.querySelector('span[data-design-text-token]');
+          if (!label) return;
+          var prev = label.textContent;
+          label.textContent = 'Saved ✓';
+          btn.classList.add('border-success', 'text-success');
+          setTimeout(function () {
+            label.textContent = prev;
+            btn.classList.remove('border-success', 'text-success');
+          }, 1200);
+        });
+      });
+
+      var supportBtn = document.getElementById('support-btn');
+      if (supportBtn) {
+        supportBtn.addEventListener('click', function () {
+          var label = supportBtn.querySelector('span');
+          if (label) {
+            label.textContent = 'Connecting...';
+            setTimeout(function () {
+              label.textContent = 'Chat Now';
+            }, 1400);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

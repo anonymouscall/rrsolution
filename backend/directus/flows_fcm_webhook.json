@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "description": "Directus Event-Hook Flows dispatching instant FCM HTTP v1 webhook alerts to shop_owner_alerts when new orders or service_bookings are created",
+  "flows": [
+    {
+      "id": "flow-new-order-fcm-alert",
+      "name": "New Order -> FCM Shop Owner Alert",
+      "icon": "notifications_active",
+      "color": "#B91C1C",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "action",
+        "scope": ["items.create"],
+        "collections": ["orders"]
+      },
+      "operations": [
+        {
+          "key": "read_created_order",
+          "name": "Read Created Order",
+          "type": "item-read",
+          "position_x": 20,
+          "position_y": 1,
+          "options": {
+            "collection": "orders",
+            "key": "{{$trigger.key}}",
+            "fields": [
+              "id",
+              "order_code",
+              "customer_name",
+              "phone",
+              "total_amount",
+              "advance_paid",
+              "cod_balance",
+              "utr_number",
+              "call_link",
+              "whatsapp_link"
+            ]
+          },
+          "resolve": "send_fcm_order_webhook"
+        },
+        {
+          "key": "send_fcm_order_webhook",
+          "name": "Dispatch FCM HTTP v1 Alert (orders.items.create)",
+          "type": "request",
+          "position_x": 42,
+          "position_y": 1,
+          "options": {
+            "method": "POST",
+            "url": "{{$env.FCM_WEBHOOK_URL}}",
+            "headers": [
+              {
+                "header": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "header": "Authorization",
+                "value": "Bearer {{$env.FCM_SERVER_OR_OAUTH_TOKEN}}"
+              }
+            ],
+            "body": {
+              "message": {
+                "topic": "shop_owner_alerts",
+                "notification": {
+                  "title": "New Order #{{read_created_order.order_code}}",
+                  "body": "{{read_created_order.customer_name}} ({{read_created_order.phone}}) — Total ₹{{read_created_order.total_amount}} (₹{{read_created_order.advance_paid}} advance)"
+                },
+                "data": {
+                  "type": "new_order",
+                  "order_id": "{{read_created_order.id}}",
+                  "order_code": "{{read_created_order.order_code}}",
+                  "customer_name": "{{read_created_order.customer_name}}",
+                  "phone": "{{read_created_order.phone}}",
+                  "total_amount": "{{read_created_order.total_amount}}",
+                  "call_link": "{{read_created_order.call_link}}",
+                  "whatsapp_link": "{{read_created_order.whatsapp_link}}"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "flow-new-booking-fcm-alert",
+      "name": "New Service Booking -> FCM Shop Owner Alert",
+      "icon": "build_circle",
+      "color": "#0F766E",
+      "status": "active",
+      "trigger": "event",
+      "accountability": "all",
+      "options": {
+        "type": "action",
+        "scope": ["items.create"],
+        "collections": ["service_bookings"]
+      },
+      "operations": [
+        {
+          "key": "read_created_booking",
+          "name": "Read Created Service Booking",
+          "type": "item-read",
+          "position_x": 20,
+          "position_y": 1,
+          "options": {
+            "collection": "service_bookings",
+            "key": "{{$trigger.key}}",
+            "fields": [
+              "id",
+              "booking_code",
+              "customer_name",
+              "phone",
+              "device_type",
+              "preferred_slot",
+              "visiting_charge",
+              "call_link",
+              "whatsapp_link"
+            ]
+          },
+          "resolve": "send_fcm_booking_webhook"
+        },
+        {
+          "key": "send_fcm_booking_webhook",
+          "name": "Dispatch FCM HTTP v1 Alert (service_bookings.items.create)",
+          "type": "request",
+          "position_x": 42,
+          "position_y": 1,
+          "options": {
+            "method": "POST",
+            "url": "{{$env.FCM_WEBHOOK_URL}}",
+            "headers": [
+              {
+                "header": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "header": "Authorization",
+                "value": "Bearer {{$env.FCM_SERVER_OR_OAUTH_TOKEN}}"
+              }
+            ],
+            "body": {
+              "message": {
+                "topic": "shop_owner_alerts",
+                "notification": {
+                  "title": "New Repair Booking #{{read_created_booking.booking_code}}",
+                  "body": "{{read_created_booking.customer_name}} ({{read_created_booking.phone}}) — {{read_created_booking.device_type}}, Visiting ₹{{read_created_booking.visiting_charge}} ({{read_created_booking.preferred_slot}})"
+                },
+                "data": {
+                  "type": "new_booking",
+                  "booking_id": "{{read_created_booking.id}}",
+                  "booking_code": "{{read_created_booking.booking_code}}",
+                  "customer_name": "{{read_created_booking.customer_name}}",
+                  "phone": "{{read_created_booking.phone}}",
+                  "visiting_charge": "{{read_created_booking.visiting_charge}}",
+                  "call_link": "{{read_created_booking.call_link}}",
+                  "whatsapp_link": "{{read_created_booking.whatsapp_link}}"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
