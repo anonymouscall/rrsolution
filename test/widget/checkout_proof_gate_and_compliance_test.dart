@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -77,6 +78,9 @@ class _ComplianceCmsAdapter implements HttpClientAdapter {
 }
 
 List<String> _installUrlLauncherMock() {
+  debugDefaultTargetPlatformOverride = TargetPlatform.android;
+  addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
   final launchedUrls = <String>[];
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -194,7 +198,11 @@ void main() {
 
         // Tap Pay ₹200 via UPI App -> launches upi://pay?pa=...&am=200&cu=INR
         final upiBtn = find.byKey(const Key('checkout_pay_upi_btn'));
-        await tester.scrollUntilVisible(upiBtn, 250);
+        await tester.scrollUntilVisible(
+          upiBtn,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.tap(upiBtn);
         await tester.pumpAndSettle();
 
@@ -209,14 +217,22 @@ void main() {
         // Collapsible QR code expands to reveal merchant UPI ID
         expect(find.text('UPI ID: ${AppConfig.merchantUpiId}'), findsNothing);
         final qrTile = find.byKey(const Key('checkout_qr_expansion'));
-        await tester.scrollUntilVisible(qrTile, 250);
+        await tester.scrollUntilVisible(
+          qrTile,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.tap(find.text('Paying from another phone? Show QR Code'));
         await tester.pumpAndSettle();
         expect(find.text('UPI ID: ${AppConfig.merchantUpiId}'), findsOneWidget);
 
         // Short (<12 digit) UTR keeps Confirm button disabled
         final utrField = find.byKey(const Key('checkout_utr_field'));
-        await tester.scrollUntilVisible(utrField, 250);
+        await tester.scrollUntilVisible(
+          utrField,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.enterText(utrField, '12345678901');
         await tester.pumpAndSettle();
         expect(confirmButton().onPressed, isNull);
@@ -259,7 +275,9 @@ void main() {
         );
         addTearDown(scope.container.dispose);
 
-        await scope.container.read(appSettingsProvider.future);
+        await tester.runAsync(
+          () => scope.container.read(appSettingsProvider.future),
+        );
 
         await tester.pumpWidget(
           UncontrolledProviderScope(
@@ -282,7 +300,11 @@ void main() {
         );
 
         final waBtn = find.byKey(const Key('confirmation_whatsapp_btn'));
-        await tester.scrollUntilVisible(waBtn, 250);
+        await tester.scrollUntilVisible(
+          waBtn,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.tap(waBtn);
         await tester.pumpAndSettle();
 
@@ -305,7 +327,9 @@ void main() {
       );
       addTearDown(scope.container.dispose);
 
-      await scope.container.read(appSettingsProvider.future);
+      await tester.runAsync(
+        () => scope.container.read(appSettingsProvider.future),
+      );
 
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -345,7 +369,7 @@ void main() {
         final scope = await createTestScope(seedUser: seedUser);
         addTearDown(scope.container.dispose);
 
-        await scope.container.read(authProvider.future);
+        await tester.runAsync(() => scope.container.read(authProvider.future));
         scope.container.read(cartProvider.notifier).addItem(testProduct);
         expect(scope.container.read(cartProvider).isEmpty, isFalse);
 
@@ -394,7 +418,11 @@ void main() {
 
         // Delete Account flow with confirmation dialog
         final deleteBtn = find.text('Delete Account');
-        await tester.scrollUntilVisible(deleteBtn, 250);
+        await tester.scrollUntilVisible(
+          deleteBtn,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.tap(deleteBtn);
         await tester.pumpAndSettle();
 

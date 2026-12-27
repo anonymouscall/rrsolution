@@ -590,6 +590,7 @@ class _ServicesScreenState extends ConsumerState<ServicesScreen> {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     TextFormField(
+                      key: const Key('services_name_field'),
                       controller: _nameController,
                       decoration: const InputDecoration(
                         labelText: 'Full Name',
@@ -601,6 +602,7 @@ class _ServicesScreenState extends ConsumerState<ServicesScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     TextFormField(
+                      key: const Key('services_phone_field'),
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
                       inputFormatters: <TextInputFormatter>[
@@ -618,6 +620,7 @@ class _ServicesScreenState extends ConsumerState<ServicesScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     TextFormField(
+                      key: const Key('services_address_field'),
                       controller: _addressController,
                       maxLines: 2,
                       decoration: const InputDecoration(
@@ -630,6 +633,7 @@ class _ServicesScreenState extends ConsumerState<ServicesScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     TextFormField(
+                      key: const Key('services_pincode_field'),
                       controller: _pincodeController,
                       keyboardType: TextInputType.number,
                       inputFormatters: <TextInputFormatter>[

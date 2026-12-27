@@ -194,7 +194,15 @@ void main() {
         // Back to Explore -> open Product Detail -> no login sheet
         await tester.tap(find.text('Explore').last);
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Keychron K2 Pro Keyboard'));
+        final productTitle = find.text('Keychron K2 Pro Keyboard');
+        await tester.scrollUntilVisible(
+          productTitle,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(productTitle);
+        await tester.pumpAndSettle();
+        await tester.tap(productTitle);
         await tester.pumpAndSettle();
         expect(find.text('Product Details'), findsOneWidget);
         expect(find.text('Quick Sign In'), findsNothing);
@@ -254,16 +262,31 @@ void main() {
         await tester.pumpAndSettle();
 
         // Fill required visit address & contact fields
-        final fields = find.byType(TextFormField);
-        // fields[0] = optional note, [1] = name, [2] = phone, [3] = address, [4] = pincode
-        await tester.scrollUntilVisible(fields.at(4), 250);
-        await tester.enterText(fields.at(1), 'Aarav Sharma');
-        await tester.enterText(fields.at(2), '9876543210');
-        await tester.enterText(fields.at(3), '12 MP Nagar, Bhopal');
-        await tester.enterText(fields.at(4), '462001');
+        final pincodeField = find.byKey(const Key('services_pincode_field'));
+        await tester.scrollUntilVisible(
+          pincodeField,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.enterText(
+          find.byKey(const Key('services_name_field')),
+          'Aarav Sharma',
+        );
+        await tester.enterText(
+          find.byKey(const Key('services_phone_field')),
+          '9876543210',
+        );
+        await tester.enterText(
+          find.byKey(const Key('services_address_field')),
+          '12 MP Nagar, Bhopal',
+        );
+        await tester.enterText(pincodeField, '462001');
         await tester.pumpAndSettle();
 
-        await tester.tap(find.byKey(const Key('services_book_technician_btn')));
+        final bookBtn = find.byKey(const Key('services_book_technician_btn'));
+        await tester.ensureVisible(bookBtn);
+        await tester.pumpAndSettle();
+        await tester.tap(bookBtn);
         await tester.pumpAndSettle();
 
         expect(find.text('Quick Sign In'), findsOneWidget);
@@ -276,7 +299,15 @@ void main() {
         final app = await pumpApp(tester);
 
         // Add item and open Checkout via PDP Order Now
-        await tester.tap(find.text('Keychron K2 Pro Keyboard'));
+        final productTitle = find.text('Keychron K2 Pro Keyboard');
+        await tester.scrollUntilVisible(
+          productTitle,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(productTitle);
+        await tester.pumpAndSettle();
+        await tester.tap(productTitle);
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('pdp_order_now_btn')));
         await tester.pumpAndSettle();
@@ -295,14 +326,13 @@ void main() {
           '462001',
         );
 
+        final utrField = find.byKey(const Key('checkout_utr_field'));
         await tester.scrollUntilVisible(
-          find.byKey(const Key('checkout_utr_field')),
+          utrField,
           250,
+          scrollable: find.byType(Scrollable).first,
         );
-        await tester.enterText(
-          find.byKey(const Key('checkout_utr_field')),
-          '412345678901',
-        );
+        await tester.enterText(utrField, '412345678901');
         await tester.pumpAndSettle();
 
         // Tapping Confirm Order Request opens LazyLoginSheet immediately without forcing phone pre-entry

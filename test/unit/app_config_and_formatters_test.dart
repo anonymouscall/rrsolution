@@ -93,8 +93,9 @@ void main() {
     test('buildTelUri constructs tel URI without whitespace', () {
       final uri = AppConfig.buildTelUri();
       expect(uri.scheme, 'tel');
-      expect(uri.path, AppConfig.supportPhone.replaceAll(RegExp(r'\s+'), ''));
-      expect(uri.path, isNot(contains(' ')));
+      final decodedPath = Uri.decodeComponent(uri.path);
+      expect(decodedPath, AppConfig.supportPhone.replaceAll(RegExp(r'\s+'), ''));
+      expect(decodedPath, isNot(contains(' ')));
     });
   });
 
