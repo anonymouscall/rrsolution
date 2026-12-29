@@ -287,6 +287,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                   child: Form(
                     key: _formKey,
                     child: ListView(
+                      key: const Key('checkout_list_view'),
                       padding: const EdgeInsets.all(AppSpacing.pageMargin),
                       children: <Widget>[
                         Text(

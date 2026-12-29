@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,33 +77,87 @@ class _ComplianceCmsAdapter implements HttpClientAdapter {
 }
 
 List<String> _installUrlLauncherMock() {
-  debugDefaultTargetPlatformOverride = TargetPlatform.android;
-  addTearDown(() => debugDefaultTargetPlatformOverride = null);
-
   final launchedUrls = <String>[];
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
-  const launchChannel = BasicMessageChannel<Object?>(
+  // Mock legacy/default MethodChannel (plugins.flutter.io/url_launcher)
+  const methodChannel = MethodChannel('plugins.flutter.io/url_launcher');
+  messenger.setMockMethodCallHandler(methodChannel, (call) async {
+    if (call.method == 'canLaunch') {
+      return true;
+    }
+    if (call.method == 'launch' || call.method == 'launchUrl') {
+      final args = call.arguments;
+      if (args is Map && args['url'] is String) {
+        launchedUrls.add(args['url'] as String);
+      } else if (args is String) {
+        launchedUrls.add(args);
+      }
+      return true;
+    }
+    return null;
+  });
+
+  // Mock url_launcher_android Pigeon channels
+  const androidLaunchChannel = BasicMessageChannel<Object?>(
     'dev.flutter.pigeon.url_launcher_android.UrlLauncherApi.launchUrl',
     StandardMessageCodec(),
   );
-  const canLaunchChannel = BasicMessageChannel<Object?>(
+  const androidCanLaunchChannel = BasicMessageChannel<Object?>(
     'dev.flutter.pigeon.url_launcher_android.UrlLauncherApi.canLaunchUrl',
     StandardMessageCodec(),
   );
-
-  messenger.setMockDecodedMessageHandler<Object?>(launchChannel, (message) async {
-    if (message is List && message.isNotEmpty && message.first is String) {
-      launchedUrls.add(message.first as String);
-    }
-    return <Object?>[true];
-  });
-
   messenger.setMockDecodedMessageHandler<Object?>(
-    canLaunchChannel,
+    androidLaunchChannel,
+    (message) async {
+      if (message is List && message.isNotEmpty && message.first is String) {
+        launchedUrls.add(message.first as String);
+      }
+      return <Object?>[true];
+    },
+  );
+  messenger.setMockDecodedMessageHandler<Object?>(
+    androidCanLaunchChannel,
     (_) async => <Object?>[true],
   );
+
+  // Mock url_launcher_linux Pigeon channels (launchUrl returns null on success)
+  const linuxLaunchChannel = BasicMessageChannel<Object?>(
+    'dev.flutter.pigeon.url_launcher_linux.UrlLauncherApi.launchUrl',
+    StandardMessageCodec(),
+  );
+  const linuxCanLaunchChannel = BasicMessageChannel<Object?>(
+    'dev.flutter.pigeon.url_launcher_linux.UrlLauncherApi.canLaunchUrl',
+    StandardMessageCodec(),
+  );
+  messenger.setMockDecodedMessageHandler<Object?>(
+    linuxLaunchChannel,
+    (message) async {
+      if (message is List && message.isNotEmpty && message.first is String) {
+        launchedUrls.add(message.first as String);
+      }
+      return <Object?>[null];
+    },
+  );
+  messenger.setMockDecodedMessageHandler<Object?>(
+    linuxCanLaunchChannel,
+    (_) async => <Object?>[true],
+  );
+
+  addTearDown(() {
+    messenger.setMockMethodCallHandler(methodChannel, null);
+    messenger.setMockDecodedMessageHandler<Object?>(androidLaunchChannel, null);
+    messenger.setMockDecodedMessageHandler<Object?>(
+      androidCanLaunchChannel,
+      null,
+    );
+    messenger.setMockDecodedMessageHandler<Object?>(linuxLaunchChannel, null);
+    messenger.setMockDecodedMessageHandler<Object?>(
+      linuxCanLaunchChannel,
+      null,
+    );
+  });
 
   return launchedUrls;
 }
@@ -196,12 +249,19 @@ void main() {
             );
         expect(confirmButton().onPressed, isNull);
 
+        final checkoutScrollable = find
+            .descendant(
+              of: find.byKey(const Key('checkout_list_view')),
+              matching: find.byType(Scrollable),
+            )
+            .first;
+
         // Tap Pay ₹200 via UPI App -> launches upi://pay?pa=...&am=200&cu=INR
         final upiBtn = find.byKey(const Key('checkout_pay_upi_btn'));
         await tester.scrollUntilVisible(
           upiBtn,
           250,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: checkoutScrollable,
         );
         await tester.tap(upiBtn);
         await tester.pumpAndSettle();
@@ -220,7 +280,7 @@ void main() {
         await tester.scrollUntilVisible(
           qrTile,
           250,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: checkoutScrollable,
         );
         await tester.tap(find.text('Paying from another phone? Show QR Code'));
         await tester.pumpAndSettle();
@@ -231,7 +291,7 @@ void main() {
         await tester.scrollUntilVisible(
           utrField,
           250,
-          scrollable: find.byType(Scrollable).first,
+          scrollable: checkoutScrollable,
         );
         await tester.enterText(utrField, '12345678901');
         await tester.pumpAndSettle();
