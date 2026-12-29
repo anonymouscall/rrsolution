@@ -286,10 +286,12 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
               : SafeArea(
                   child: Form(
                     key: _formKey,
-                    child: ListView(
+                    child: SingleChildScrollView(
                       key: const Key('checkout_list_view'),
                       padding: const EdgeInsets.all(AppSpacing.pageMargin),
-                      children: <Widget>[
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
                         Text(
                           '1. Delivery Details',
                           style: theme.textTheme.headlineSmall,
@@ -654,6 +656,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
                     ),
                   ),
                 ),
+              ),
       bottomNavigationBar: (_createdOrder != null || cart.isEmpty)
           ? null
           : Container(

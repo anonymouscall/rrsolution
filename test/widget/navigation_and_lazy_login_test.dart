@@ -327,16 +327,6 @@ void main() {
         );
 
         final utrField = find.byKey(const Key('checkout_utr_field'));
-        await tester.scrollUntilVisible(
-          utrField,
-          250,
-          scrollable: find
-              .descendant(
-                of: find.byKey(const Key('checkout_list_view')),
-                matching: find.byType(Scrollable),
-              )
-              .first,
-        );
         await tester.ensureVisible(utrField);
         await tester.pumpAndSettle();
         await tester.enterText(utrField, '412345678901');
